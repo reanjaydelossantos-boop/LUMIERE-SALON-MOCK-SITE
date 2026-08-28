@@ -1,0 +1,34 @@
+{
+  "schema": "autoclaw.autodesign.export.v1",
+  "title": "lumiere-salon-website.zip",
+  "exportedAt": "2026-08-28T14:06:06.427Z",
+  "entryFile": "lumiere-salon-website.zip",
+  "sourceFiles": {
+    "all": [
+      "projects/website-bfddf76c8f388812c817325b/README.md",
+      "USER.md",
+      "projects/website-bfddf76c8f388812c817325b/assets/site.css",
+      "projects/website-bfddf76c8f388812c817325b/index.html",
+      "projects/website-bfddf76c8f388812c817325b/book.html",
+      "projects/website-bfddf76c8f388812c817325b/assets/admin.css",
+      "projects/website-bfddf76c8f388812c817325b/admin.html",
+      "lumiere-salon-website.zip"
+    ],
+    "html": [
+      "projects/website-bfddf76c8f388812c817325b/index.html",
+      "projects/website-bfddf76c8f388812c817325b/book.html",
+      "projects/website-bfddf76c8f388812c817325b/admin.html"
+    ],
+    "markdown": [
+      "projects/website-bfddf76c8f388812c817325b/README.md",
+      "USER.md"
+    ],
+    "images": [],
+    "data": []
+  },
+  "implementationNotes": [
+    "Open the entry file first, then inspect the generated HTML, CSS, Markdown, data and image assets before coding.",
+    "Preserve visible layout, tokens, responsive behavior and meaningful interactions from the exported prototype.",
+    "Keep prototype preview chrome out of the production implementation."
+  ]
+}
