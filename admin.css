@@ -1,7 +1,30 @@
 /* ============================================================
-   LUMIÈRE — Admin operations console (V1)
-   Same luxury design language, denser operational layout.
+   LUMIÈRE — Admin operations console (V3)
+   Public site is beige-pink light; the console stays dark/pro via
+   the body.theme-dark token scope below.
    ============================================================ */
+
+/* ---------- dark theme scope ---------- */
+body.theme-dark {
+  --bg: #000000;
+  --bg-raised: #0d0d0d;
+  --surface: #101010;
+  --surface-2: #161616;
+  --fg: #fafafa;
+  --fg-soft: rgba(250, 250, 250, 0.78);
+  --muted: rgba(250, 250, 250, 0.58);
+  --faint: rgba(250, 250, 250, 0.38);
+  --border: rgba(250, 250, 250, 0.10);
+  --border-strong: rgba(250, 250, 250, 0.24);
+  --accent: #c8a15d;
+  --accent-soft: rgba(200, 161, 93, 0.14);
+  --action: #fafafa;
+  --action-fg: #0a0a0a;
+  --success: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #93c5fd;
+}
 
 /* ---------- app shell ---------- */
 .app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
@@ -27,10 +50,10 @@
   transition: background .15s ease, color .15s ease;
   width: 100%;
 }
-.side-nav button:hover { color: var(--fg); background: rgba(250, 250, 250, 0.04); }
+.side-nav button:hover { color: var(--fg); background: rgba(250, 250, 250, 0.05); }
 .side-nav button[aria-current="true"] {
   color: var(--fg); background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  border-color: rgba(200, 161, 93, 0.4);
 }
 .side-nav button[aria-current="true"] svg { color: var(--accent); }
 .side-nav svg { flex: none; }
@@ -44,14 +67,14 @@
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   font-size: 13px; color: var(--muted); border-radius: var(--radius);
 }
-.side-foot a:hover { color: var(--fg); background: rgba(250, 250, 250, 0.04); }
+.side-foot a:hover { color: var(--fg); background: rgba(250, 250, 250, 0.05); }
 
 .mainbar { min-width: 0; display: flex; flex-direction: column; }
 .topbar {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 16px clamp(20px, 3vw, 36px);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -132,7 +155,7 @@
 .chart .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
 .chart .bar {
   width: 100%; max-width: 46px; border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, transparent), color-mix(in srgb, var(--accent) 25%, transparent));
+  background: linear-gradient(180deg, rgba(200, 161, 93, 0.8), rgba(200, 161, 93, 0.3));
   min-height: 3px;
   transition: height .5s ease;
 }
@@ -159,7 +182,7 @@
 /* utilization bars */
 .util-row { display: grid; grid-template-columns: 130px 1fr 46px; gap: 12px; align-items: center; padding: 9px 0; }
 .util-row .u-name { font-size: 13px; }
-.util-track { height: 6px; border-radius: 999px; background: rgba(250, 250, 250, 0.08); overflow: hidden; }
+.util-track { height: 6px; border-radius: 999px; background: rgba(250, 250, 250, 0.1); overflow: hidden; }
 .util-fill { height: 100%; border-radius: 999px; background: var(--accent); }
 .util-row .u-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); text-align: right; }
 
@@ -196,9 +219,9 @@
   border: 1px solid var(--border); border-radius: var(--radius);
   color: var(--muted); transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
-.icon-btn:hover { color: var(--fg); border-color: var(--border-strong); background: rgba(250,250,250,0.04); }
-.icon-btn.danger:hover { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
-.icon-btn.ok:hover { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+.icon-btn:hover { color: var(--fg); border-color: var(--border-strong); background: rgba(250, 250, 250, 0.05); }
+.icon-btn.danger:hover { color: var(--danger); border-color: rgba(248, 113, 113, 0.5); }
+.icon-btn.ok:hover { color: var(--success); border-color: rgba(74, 222, 128, 0.5); }
 
 /* ---------- marketing composer ---------- */
 .char-meter { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
@@ -219,7 +242,7 @@
 .switch input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; }
 .switch .track {
   width: 44px; height: 24px; border-radius: 999px; flex: none;
-  background: rgba(250,250,250,0.12); border: 1px solid var(--border-strong);
+  background: rgba(250, 250, 250, 0.14); border: 1px solid var(--border-strong);
   position: relative; transition: background .16s ease, border-color .16s ease;
 }
 .switch .track::after {
@@ -254,3 +277,6 @@
 .faint { color: var(--faint); }
 .nowrap { white-space: nowrap; }
 .w-100 { width: 100%; }
+
+
+

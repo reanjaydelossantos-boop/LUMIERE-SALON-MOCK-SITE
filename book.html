@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  LUMIÈRE — booking flow · V1
+  LUMIÈRE — booking flow · V6
+  V6: banner uses the client-supplied hero photo.
   3-step wizard: service → artist, date & time → details. Writes to the shared
   mock data layer (assets/salon.js); the admin sees the booking and mock SMS
   notifications are generated for the client and the salon team.
@@ -11,10 +12,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Book an Appointment · Lumière Salon &amp; Atelier</title>
   <meta name="description" content="Reserve your chair at Lumière in under a minute. Choose a service, pick your artist, and get an instant text confirmation." />
+  <meta name="theme-color" content="#f6e7e2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
+  <link rel="preload" as="image" href="assets/img/hero-photo.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23C8A15D' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -31,6 +34,10 @@
       </div>
     </div>
   </header>
+
+  <div class="page-banner" aria-hidden="true">
+    <img src="assets/img/hero-photo.jpg" alt="" />
+  </div>
 
   <main id="content" class="wizard-wrap">
     <div class="container">
@@ -171,7 +178,7 @@
   <footer class="pagefoot" style="padding-block: 36px;">
     <div class="container row-between" style="font-size: 12px; color: var(--faint);">
       <span>© 2026 Lumière Salon &amp; Atelier</span>
-      <span class="mono">Booking demo · data stays in this browser</span>
+      <span class="meta" style="margin: 0; letter-spacing: 0.24em;">Developed by: <span class="accent">Rean Jay Delos Santos</span></span>
     </div>
   </footer>
 
@@ -181,3 +188,4 @@
   <script src="assets/booking.js"></script>
 </body>
 </html>
+
