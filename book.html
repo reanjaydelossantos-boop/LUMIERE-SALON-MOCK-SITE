@@ -1,0 +1,191 @@
+<!doctype html>
+<!--
+  LUMIÈRE — booking flow · V6
+  V6: banner uses the client-supplied hero photo.
+  3-step wizard: service → artist, date & time → details. Writes to the shared
+  mock data layer (assets/salon.js); the admin sees the booking and mock SMS
+  notifications are generated for the client and the salon team.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book an Appointment · Lumière Salon &amp; Atelier</title>
+  <meta name="description" content="Reserve your chair at Lumière in under a minute. Choose a service, pick your artist, and get an instant text confirmation." />
+  <meta name="theme-color" content="#f6e7e2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="preload" as="image" href="assets/img/hero-photo.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23C8A15D' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a class="brand" href="index.html" aria-label="Lumière home">
+        <span class="brand-name">Lumière</span>
+        <span class="brand-sub">Salon · Atelier</span>
+      </a>
+      <div class="nav-cta">
+        <a class="btn-ghost btn btn-sm" href="index.html" style="border-color: var(--border-strong);">Back to Site</a>
+        <a class="btn btn-primary btn-sm" href="admin.html">Staff Login</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-banner" aria-hidden="true">
+    <img src="assets/img/hero-photo.jpg" alt="" />
+  </div>
+
+  <main id="content" class="wizard-wrap">
+    <div class="container">
+      <p class="eyebrow">Reservations</p>
+      <h1 class="h2" style="margin-bottom: clamp(24px, 4vw, 40px);">Reserve Your Appointment</h1>
+
+      <div class="wizard-grid">
+        <div>
+          <div class="steps" role="tablist" aria-label="Booking steps">
+            <button class="step-tab" id="tab-1" data-step="1" aria-current="step">
+              <span class="step-n">1</span><span class="step-label">Service</span>
+            </button>
+            <button class="step-tab" id="tab-2" data-step="2" disabled>
+              <span class="step-n">2</span><span class="step-label">Artist · Date · Time</span>
+            </button>
+            <button class="step-tab" id="tab-3" data-step="3" disabled>
+              <span class="step-n">3</span><span class="step-label">Your Details</span>
+            </button>
+          </div>
+
+          <div class="wizard-main card" style="padding: clamp(22px, 3vw, 36px);">
+
+            <!-- step 1 · service -->
+            <section id="panel-1" aria-label="Step 1 — choose a service">
+              <h2 class="h3" style="font-size: 15px; margin-bottom: 18px;">Choose a service</h2>
+              <div id="serviceList">
+                <div class="empty-state"><p class="es-body">Loading services…</p></div>
+              </div>
+            </section>
+
+            <!-- step 2 · artist, date, time -->
+            <section id="panel-2" aria-label="Step 2 — choose artist, date and time" hidden>
+              <h2 class="h3" style="font-size: 15px; margin-bottom: 14px;">Choose your artist</h2>
+              <div class="row" id="staffChips" style="flex-wrap: wrap; gap: 10px; margin-bottom: 26px;"></div>
+
+              <h2 class="h3" style="font-size: 15px; margin-bottom: 14px;">Pick a date</h2>
+              <div class="date-strip" id="dateStrip" role="group" aria-label="Choose a date"></div>
+
+              <h2 class="h3" style="font-size: 15px; margin: 26px 0 14px;">Pick a time</h2>
+              <p class="meta" id="slotContext" style="margin-bottom: 12px;">Select a date to see openings</p>
+              <div class="slot-grid" id="slotGrid" aria-live="polite"></div>
+            </section>
+
+            <!-- step 3 · details -->
+            <section id="panel-3" aria-label="Step 3 — your details" hidden>
+              <h2 class="h3" style="font-size: 15px; margin-bottom: 18px;">Your details</h2>
+              <form id="detailsForm" novalidate>
+                <div class="form-grid">
+                  <div class="field" id="f-name">
+                    <label for="in-name">Full name *</label>
+                    <input class="input" id="in-name" name="name" type="text" autocomplete="name" required
+                           aria-describedby="err-name" placeholder="e.g. Olivia Bennett" />
+                    <span class="field-error" id="err-name" role="alert"></span>
+                  </div>
+                  <div class="field" id="f-phone">
+                    <label for="in-phone">Mobile number *</label>
+                    <input class="input" id="in-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+                           aria-describedby="hint-phone err-phone" placeholder="+1 (555) 010-0000" />
+                    <span class="field-hint" id="hint-phone">Your confirmation text arrives here.</span>
+                    <span class="field-error" id="err-phone" role="alert"></span>
+                  </div>
+                  <div class="field span-2" id="f-email">
+                    <label for="in-email">Email <span style="text-transform:none; letter-spacing:0;">(optional)</span></label>
+                    <input class="input" id="in-email" name="email" type="email" autocomplete="email"
+                           aria-describedby="err-email" placeholder="you@example.com" />
+                    <span class="field-error" id="err-email" role="alert"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="in-notes">Notes for your artist <span style="text-transform:none; letter-spacing:0;">(optional)</span></label>
+                    <textarea class="textarea" id="in-notes" name="notes" placeholder="Inspiration, allergies, parking needs — anything we should know."></textarea>
+                  </div>
+                </div>
+                <p class="mt-md small body-muted" style="display:flex; gap:8px; align-items:flex-start;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="flex:none; margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+                  No payment today — you pay at the salon. Free cancellation up to 24 hours before.
+                </p>
+              </form>
+            </section>
+
+            <!-- confirm -->
+            <section id="panel-confirm" aria-label="Booking confirmed" hidden>
+              <div class="confirm-panel">
+                <div class="monogram" style="margin: 0 auto 6px; border-color: var(--success); color: var(--success); background: none;" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                </div>
+                <p class="meta">Appointment confirmed</p>
+                <div class="confirm-ref" id="confirmRef">LM-0000</div>
+                <p class="lead" style="margin: 0 auto; text-align:center; max-width: 46ch;" id="confirmSummary"></p>
+
+                <div style="max-width: 360px; margin: 28px auto 0; text-align:left;">
+                  <p class="meta" style="margin-bottom: 10px;">Preview · text confirmation</p>
+                  <div class="sms-bubble" id="confirmSms"></div>
+                  <p class="sms-meta">Delivered via SMS</p>
+                </div>
+
+                <div class="confirm-next">
+                  <p style="font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;">What happens next</p>
+                  <ul>
+                    <li>The salon team receives your booking by text instantly — your chair is locked in.</li>
+                    <li>A courtesy reminder text arrives the day before your visit.</li>
+                    <li>Reschedule any time by replying <strong>R</strong> to the confirmation message.</li>
+                  </ul>
+                </div>
+
+                <div class="hero-cta" style="justify-content: center; margin-top: 32px;">
+                  <a class="btn btn-primary" href="index.html">Back to Site</a>
+                  <button class="btn btn-ghost" id="bookAnother">Book Another</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- wizard nav -->
+            <div class="wizard-actions" id="wizardActions">
+              <button class="btn btn-ghost btn-sm" id="btnBack" hidden>Back</button>
+              <span></span>
+              <button class="btn btn-primary" id="btnNext" disabled>Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- summary rail -->
+        <aside class="sum-card" aria-label="Booking summary">
+          <p class="sum-title">Your Appointment</p>
+          <div id="summaryRows">
+            <p class="sum-empty">Nothing selected yet — start with a service.</p>
+          </div>
+          <hr class="rule" style="margin: 18px 0;" />
+          <div class="row-between" style="font-size: 15px;">
+            <span class="meta" style="margin:0;">Estimated total</span>
+            <strong class="num" id="sumTotal" style="font-size: 20px;">—</strong>
+          </div>
+          <p class="small" style="color: var(--faint); margin-top: 14px;">Pay at the salon · Card, cash or digital wallet.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pagefoot" style="padding-block: 36px;">
+    <div class="container row-between" style="font-size: 12px; color: var(--faint);">
+      <span>© 2026 Lumière Salon &amp; Atelier</span>
+      <span class="meta" style="margin: 0; letter-spacing: 0.24em;">Developed by: <span class="accent">Rean Jay Delos Santos</span></span>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="assets/salon.js"></script>
+  <script src="assets/booking.js"></script>
+</body>
+</html>
+
